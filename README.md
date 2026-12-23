@@ -1,16 +1,114 @@
-# React + 
+# Random Joke
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A bright, animated joke generator built with React and Vite. The app fetches safe two-part jokes from JokeAPI and presents each setup and punchline inside a polished glassmorphism interface.
 
-Currently, two official plugins are available:
+![Random Joke application preview](./public/app-preview.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Highlights
 
-## React Compiler
+- Fetches a fresh two-part joke on initial load
+- Generates another joke with a single button click
+- Filters out NSFW, religious, political, racist, sexist, and explicit jokes
+- Displays the joke category when it is available
+- Uses animated gradients, floating glow shapes, glass effects, and 3D hover depth
+- Includes responsive layouts for desktop and mobile
+- Respects the user's reduced-motion preference
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React 19
+- Vite 8
+- JavaScript (ES modules)
+- CSS3 animations and glassmorphism
+- JokeAPI v2
+- Oxlint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Run Locally
+
+```bash
+npm run dev
+```
+
+Open the local address shown by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+## Available Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server with hot reload |
+| `npm run build` | Create an optimized production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint across the project |
+
+## How It Works
+
+The `Joker` component sends a request to JokeAPI using this configuration:
+
+```text
+https://v2.jokeapi.dev/joke/Any?type=twopart&blacklistFlags=nsfw,religious,political,racist,sexist,explicit
+```
+
+The API response is mapped to:
+
+- `setup` — the opening part of the joke
+- `delivery` — the punchline
+- `category` — the joke category
+
+The first request runs when the component mounts. Clicking **Get another joke** runs the same request again and updates the displayed joke.
+
+## Project Structure
+
+```text
+Random Joke/
+├── public/
+│   ├── app-preview.png
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── joke.jsx
+│   ├── joker.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Customization
+
+- Update joke filtering or API options in `src/joke.jsx`
+- Change colors, animation timing, card dimensions, and responsive behavior in `src/joker.css`
+- Replace the preview image in `public/app-preview.png`
+
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The optimized files are generated in `dist/`.
+
+## API
+
+Jokes are provided by [JokeAPI](https://v2.jokeapi.dev/). An internet connection is required to load or refresh jokes.
