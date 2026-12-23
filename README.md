@@ -2,7 +2,7 @@
 
 A bright, animated joke generator built with React and Vite. The app fetches safe two-part jokes from JokeAPI and presents each setup and punchline inside a polished glassmorphism interface.
 
-![Random Joke application preview](./public/app-preview.png)
+![Random Joke application preview](./public/app-preview.jpg)
 
 ## Highlights
 
@@ -78,7 +78,7 @@ The first request runs when the component mounts. Clicking **Get another joke** 
 ```text
 Random Joke/
 ├── public/
-│   ├── app-preview.png
+│   ├── app-preview.jpg
 │   ├── favicon.svg
 │   └── icons.svg
 ├── src/
@@ -98,7 +98,7 @@ Random Joke/
 
 - Update joke filtering or API options in `src/joke.jsx`
 - Change colors, animation timing, card dimensions, and responsive behavior in `src/joker.css`
-- Replace the preview image in `public/app-preview.png`
+- Replace the preview image in `public/app-preview.jpg`
 
 ## Production Build
 
